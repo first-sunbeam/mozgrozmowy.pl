@@ -249,6 +249,57 @@ const logoMarkup = logoSvg
 				}
 			})();
 		</script>
+		<script define:vars={{ currentLanguage: lang, alternateLanguagePath: switchHref }}>
+			(() => {
+				const storageKey = "mozgrozmowy-language";
+				const supportedLanguages = ["pl", "en"];
+
+				const detectPreferredLanguage = () => {
+					const browserLanguages = navigator.languages?.length
+						? navigator.languages
+						: [navigator.language];
+
+					for (const browserLanguage of browserLanguages) {
+						const code = (browserLanguage || "").toLowerCase().split("-")[0];
+						if (supportedLanguages.includes(code)) return code;
+					}
+
+					return "pl";
+				};
+
+				let savedLanguage = null;
+				try {
+					savedLanguage = localStorage.getItem(storageKey);
+				} catch {
+					savedLanguage = null;
+				}
+
+				const preferredLanguage = supportedLanguages.includes(savedLanguage)
+					? savedLanguage
+					: detectPreferredLanguage();
+				const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+				const isHomePath = normalizedPath === "/" || normalizedPath === "/en";
+
+				if (isHomePath && preferredLanguage !== currentLanguage) {
+					window.location.replace(alternateLanguagePath);
+					return;
+				}
+
+				window.addEventListener("DOMContentLoaded", () => {
+					const languageSwitch = document.querySelector(".site-lang-switch");
+					languageSwitch?.addEventListener("click", () => {
+						try {
+							localStorage.setItem(
+								storageKey,
+								currentLanguage === "pl" ? "en" : "pl",
+							);
+						} catch {
+							// Ignore storage errors, e.g. private mode restrictions.
+						}
+					});
+				});
+			})();
+		</script>
 		<title>{title}</title>
 	</head>
 	<body>
