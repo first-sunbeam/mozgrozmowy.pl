@@ -64,7 +64,8 @@ const labels =
 				menuCloseLabel: "Zamknij menu",
 				footerJobTitle: siteConfig.author.jobTitle,
 				footerPrivacy: "Polityka prywatności",
-				themeToggleLabel: "Przełącz tryb kolorów",
+				themeToggleDarkAction: "Włącz ciemny motyw",
+				themeToggleLightAction: "Włącz jasny motyw",
 				themeToggleDark: "Ciemny",
 				themeToggleLight: "Jasny",
 			}
@@ -82,7 +83,8 @@ const labels =
 				menuCloseLabel: "Close menu",
 				footerJobTitle: "Psychologist · Behavior analyst (BCBA)",
 				footerPrivacy: "Privacy policy",
-				themeToggleLabel: "Toggle color mode",
+				themeToggleDarkAction: "Switch to dark theme",
+				themeToggleLightAction: "Switch to light theme",
 				themeToggleDark: "Dark",
 				themeToggleLight: "Light",
 			};
@@ -242,10 +244,14 @@ const logoMarkup = logoSvg
 		}
 		<script is:inline>
 			(() => {
-				const storedTheme = localStorage.getItem("theme");
+				try {
+					const storedTheme = localStorage.getItem("theme");
 
-				if (storedTheme === "light" || storedTheme === "dark") {
-					document.documentElement.dataset.theme = storedTheme;
+					if (storedTheme === "light" || storedTheme === "dark") {
+						document.documentElement.dataset.theme = storedTheme;
+					}
+				} catch {
+					// Use the system theme when storage is unavailable.
 				}
 			})();
 		</script>
@@ -334,7 +340,9 @@ const logoMarkup = logoSvg
 						<button
 							class="site-theme-toggle"
 							type="button"
-							aria-label={labels.themeToggleLabel}
+							aria-label={labels.themeToggleDarkAction}
+							data-dark-action={labels.themeToggleDarkAction}
+							data-light-action={labels.themeToggleLightAction}
 							data-theme-toggle
 							data-dark-label={labels.themeToggleDark}
 							data-light-label={labels.themeToggleLight}
@@ -363,10 +371,16 @@ const logoMarkup = logoSvg
 				const label = toggle.querySelector("[data-theme-toggle-text]");
 				const darkLabel = toggle.dataset.darkLabel || "Dark";
 				const lightLabel = toggle.dataset.lightLabel || "Light";
+				const darkAction = toggle.dataset.darkAction || "Switch to dark theme";
+				const lightAction = toggle.dataset.lightAction || "Switch to light theme";
 				const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
 				const getTheme = () => document.documentElement.dataset.theme || (prefersDark() ? "dark" : "light");
 				const updateToggle = () => {
-					const nextLabel = getTheme() === "dark" ? lightLabel : darkLabel;
+					const isDark = getTheme() === "dark";
+					const nextLabel = isDark ? lightLabel : darkLabel;
+					const nextAction = isDark ? lightAction : darkAction;
+					toggle.setAttribute("aria-label", nextAction);
+					toggle.title = nextAction;
 
 					if (label) {
 						label.textContent = nextLabel;
@@ -377,7 +391,11 @@ const logoMarkup = logoSvg
 					const nextTheme = getTheme() === "dark" ? "light" : "dark";
 
 					document.documentElement.dataset.theme = nextTheme;
-					localStorage.setItem("theme", nextTheme);
+					try {
+						localStorage.setItem("theme", nextTheme);
+					} catch {
+						// Keep switching themes even when the preference cannot be saved.
+					}
 					updateToggle();
 				});
 
