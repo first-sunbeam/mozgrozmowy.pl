@@ -111,8 +111,9 @@ h3 {
 .site-nav a {
 	display: inline-flex;
 	align-items: center;
-	min-height: 34px;
-	padding: 0.3rem 0.7rem;
+	min-height: var(--button-min-height);
+	min-width: var(--button-min-height);
+	padding: var(--button-padding);
 	border-radius: var(--radius);
 	text-decoration: none;
 	color: var(--header-link-color);
@@ -166,8 +167,9 @@ h3 {
 	align-items: center;
 	gap: 0.55rem;
 	cursor: pointer;
-	min-height: 34px;
-	padding: 0.3rem 0.7rem;
+	min-height: var(--button-min-height);
+	min-width: var(--button-min-height);
+	padding: var(--button-padding);
 	border-radius: var(--radius);
 	background: var(--header-control-bg);
 	color: var(--header-control-color);
@@ -220,9 +222,9 @@ h3 {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 34px;
-	min-height: 34px;
-	padding: 0.3rem 0.7rem;
+	min-width: var(--button-min-height);
+	min-height: var(--button-min-height);
+	padding: var(--button-padding);
 	border-radius: var(--radius);
 	background: var(--header-control-bg);
 	color: var(--header-control-color);
@@ -264,6 +266,9 @@ button,
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
+	min-height: var(--button-min-height);
+	min-width: var(--button-min-height);
+	padding: var(--button-padding);
 	border: 1px solid transparent;
 	border-radius: var(--radius);
 	background: var(--btn-primary-bg);
@@ -362,7 +367,6 @@ button:hover,
 
 	.site-nav a {
 		width: 100%;
-		padding: 0.5rem 0.85rem;
 		border-radius: var(--radius);
 		background: var(--header-link-hover-bg);
 		color: var(--header-link-hover-color);
@@ -391,17 +395,13 @@ button:hover,
 
 	.site-theme-toggle,
 	.site-lang-switch {
-		padding: 0.45rem 0.72rem;
 		font-size: 0.92rem;
 	}
 }
 
 @media (pointer: coarse) {
-	.site-nav a,
-	.site-nav-toggle,
-	.site-theme-toggle,
-	.site-lang-switch {
-		min-height: 44px;
+	:root {
+		--button-min-height: 44px;
 	}
 }
 

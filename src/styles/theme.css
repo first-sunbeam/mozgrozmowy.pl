@@ -5,6 +5,8 @@
 
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --radius: 3px;
+  --button-min-height: 34px;
+  --button-padding: 4px 12px;
   --color-primary: light-dark(#242f40, #afd2e9);
   --color-primary-hover: light-dark(#363636, #ffffff);
   --color-decoration: #cca43b;
