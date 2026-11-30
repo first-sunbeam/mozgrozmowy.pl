@@ -119,17 +119,14 @@ h3 {
 	font-weight: 600;
 	font-size: 0.96rem;
 	line-height: 1.2;
-	opacity: 1;
 }
 
 .site-nav a:hover {
-	opacity: 1;
 	color: var(--header-link-hover-color);
 	background: var(--header-link-hover-bg);
 }
 
 .site-nav a.active {
-	opacity: 1;
 	color: var(--header-link-active-color);
 	background: var(--header-link-active-bg);
 }

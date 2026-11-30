@@ -28,7 +28,7 @@
 }
 
 .page-intro--alt {
-	background: color-mix(in srgb, var(--bg-main) 80%, var(--color-bg-light) 20%);
+	background: var(--bg-main);
 }
 
 .page-kicker {
