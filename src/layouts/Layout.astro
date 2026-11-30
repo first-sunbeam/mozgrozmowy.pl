@@ -200,8 +200,7 @@ const logoMarkup = logoSvg
 		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#e5e5e5" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#18202c" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#e5e5e5" data-light="#e5e5e5" data-dark="#18202c" />
 		<meta name="apple-mobile-web-app-title" content="MÓZG" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={siteConfig.siteName} />
@@ -253,6 +252,22 @@ const logoMarkup = logoSvg
 				} catch {
 					// Use the system theme when storage is unavailable.
 				}
+
+				const media = window.matchMedia("(prefers-color-scheme: dark)");
+				const themeColor = document.querySelector('meta[name="theme-color"]');
+				const updateThemeColor = () => {
+					const theme = document.documentElement.dataset.theme || (media.matches ? "dark" : "light");
+					if (themeColor) {
+						themeColor.content = themeColor.dataset[theme];
+					}
+				};
+
+				updateThemeColor();
+				new MutationObserver(updateThemeColor).observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ["data-theme"],
+				});
+				media.addEventListener("change", updateThemeColor);
 			})();
 		</script>
 		<script define:vars={{ currentLanguage: lang, alternateLanguagePath: switchHref }}>
