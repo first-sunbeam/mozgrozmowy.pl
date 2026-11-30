@@ -4,7 +4,7 @@
   line-height: 1.6;
 
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  --radius: 2px;
+  --radius: 3px;
   --color-primary: #242f40;
   --color-primary-hover: #363636;
   --color-secondary: #596579;
@@ -30,7 +30,7 @@
 
   --link-color: var(--color-primary);
   --link-hover: var(--color-primary-hover);
-  --border-light: #d8dee8;
+  --border-light: #9098a5;
   --border-subtle: #d8dee8;
   --shadow-soft: none;
   --focus-color: #242f40;
@@ -68,7 +68,7 @@
   --btn-primary-text: #242f40;
   --link-color: #afd2e9;
   --link-hover: #ffffff;
-  --border-light: #576490;
+  --border-light: #7a90b4;
   --border-subtle: #576490;
   --focus-color: #afd2e9;
   --header-bg: #242f40;
@@ -105,7 +105,7 @@
     --btn-primary-text: #242f40;
     --link-color: #afd2e9;
     --link-hover: #ffffff;
-    --border-light: #576490;
+    --border-light: #7a90b4;
     --border-subtle: #576490;
     --focus-color: #afd2e9;
     --header-bg: #242f40;

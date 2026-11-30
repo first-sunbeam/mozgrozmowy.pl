@@ -74,7 +74,7 @@ const { groups, featured = [], featuredTitle } = Astro.props;
 	}
 
 	.topic-group {
-		background: color-mix(in srgb, var(--bg-main) 82%, var(--color-bg-light) 18%);
+		background: var(--bg-main);
 	}
 
 	.topic-featured h2,
@@ -156,6 +156,6 @@ const { groups, featured = [], featuredTitle } = Astro.props;
 		text-transform: uppercase;
 		color: var(--color-primary);
 		background: color-mix(in srgb, var(--color-primary) 10%, var(--color-white) 90%);
-		border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--color-white) 82%);
+		border: 1px solid var(--border-light);
 	}
 </style>

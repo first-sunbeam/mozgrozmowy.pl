@@ -20,7 +20,7 @@
 }
 
 .page-intro--soft {
-	background: color-mix(in srgb, var(--bg-main) 78%, var(--color-bg-light) 22%);
+	background: var(--bg-main);
 }
 
 .page-intro--section {
