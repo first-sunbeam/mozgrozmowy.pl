@@ -270,7 +270,7 @@ const logoMarkup = logoSvg
 				media.addEventListener("change", updateThemeColor);
 			})();
 		</script>
-		<script define:vars={{ currentLanguage: lang, alternateLanguagePath: switchHref }}>
+		<script is:inline define:vars={{ currentLanguage: lang, alternateLanguagePath: switchHref }}>
 			(() => {
 				const storageKey = "mozgrozmowy-language";
 				const supportedLanguages = ["pl", "en"];
