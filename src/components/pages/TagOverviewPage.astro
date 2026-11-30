@@ -79,15 +79,14 @@ const {
 		align-items: baseline;
 		gap: 0.8rem;
 		padding: 1rem 1.1rem;
-		border-radius: 18px;
+		border-radius: var(--radius);
 		text-decoration: none;
 		color: var(--color-text-primary);
-		transition: transform 140ms ease, border-color 140ms ease;
+		transition: border-color 150ms ease, background-color 150ms ease;
 	}
 
 	.tag-card:hover {
-		transform: translateY(-1px);
-		border-color: color-mix(in srgb, var(--color-primary) 24%, var(--border-light) 76%);
+		border-color: var(--color-primary);
 	}
 
 	.tag-card__name {

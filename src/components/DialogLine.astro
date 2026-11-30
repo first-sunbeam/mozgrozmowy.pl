@@ -14,7 +14,7 @@ const hasContentSlot = Astro.slots.has("default");
 ---
 
 <div class:list={["dialog-line", { "dialog-line--brain": isBrain }]}> 
-	<p class="dialog-line__speaker">{speaker}</p>
+	<p class="dialog-line__speaker"><span class="dialog-line__prompt" aria-hidden="true">&gt;</span> {speaker}</p>
 	{
 		hasContentSlot ? (
 			<div class="dialog-line__text">

@@ -65,7 +65,7 @@ const { groups, featured = [], featuredTitle } = Astro.props;
 	.topic-featured,
 	.topic-group {
 		padding: 1.5rem;
-		border-radius: 20px;
+		border-radius: var(--radius);
 		margin-bottom: 1rem;
 	}
 
@@ -92,7 +92,7 @@ const { groups, featured = [], featuredTitle } = Astro.props;
 
 	.topic-featured__card {
 		padding: 1rem;
-		border-radius: 16px;
+		border-radius: var(--radius);
 		background: color-mix(in srgb, var(--bg-main) 84%, var(--color-bg-light) 16%);
 	}
 
@@ -150,7 +150,7 @@ const { groups, featured = [], featuredTitle } = Astro.props;
 
 	.topic-kind {
 		padding: 0.14rem 0.5rem;
-		border-radius: 999px;
+		border-radius: var(--radius);
 		font-size: 0.72rem;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;

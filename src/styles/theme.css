@@ -1,183 +1,124 @@
 :root {
-  color-scheme: light dark;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
 
-  /*  AKCENT (złoty z logo – przygaszony, nie "premium krzyk") */
-  --color-primary: #a1844e;
-  --color-primary-hover: #8c6f3e;
-  --color-secondary: #c2b59b;
-  --color-primary-rgb: 118 100 174;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --radius: 2px;
+  --color-primary: #242f40;
+  --color-primary-hover: #363636;
+  --color-secondary: #596579;
+  --color-primary-rgb: 36 47 64;
+  --color-decoration: #cca43b;
 
-  /*  TŁA (bezpieczna pustka) */
-  --color-bg-light: #f7f6f3;
-  --color-bg-accent: #efece6;
+  --color-bg-light: #e5e5e5;
+  --color-bg-accent: #eceef2;
   --color-white: #ffffff;
   --color-white-rgb: 255 255 255;
 
-  /*  TEKST */
-  --color-text-primary: #1f1f23;
-  --color-text-secondary: #5a5a63;
+  --color-text-primary: #363636;
+  --color-text-secondary: #596579;
   --color-text-on-primary: #ffffff;
 
-  /*  SYSTEM */
-  --bg-main: var(--color-white);
-  --bg-section: var(--color-bg-light);
+  --bg-main: var(--color-bg-light);
+  --bg-section: var(--color-white);
   --bg-section-alt: var(--color-bg-accent);
 
-  /*  BUTTONY */
   --btn-primary-bg: var(--color-primary);
   --btn-primary-hover: var(--color-primary-hover);
   --btn-primary-text: var(--color-text-on-primary);
 
-  /*  LINKI */
   --link-color: var(--color-primary);
   --link-hover: var(--color-primary-hover);
+  --border-light: #d8dee8;
+  --border-subtle: #d8dee8;
+  --shadow-soft: none;
+  --focus-color: #242f40;
 
-  /*  BORDER / UI */
-  --border-light: #e6e2d9;
-  --border-subtle: rgba(161, 132, 78, 0.2);
-
-  /*  SHADOW / FOCUS */
-  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --focus-ring: 0 0 0 3px rgba(161, 132, 78, 0.25);
-
-  /*  HEADER */
-  --header-bg: color-mix(
-    in srgb,
-    var(--color-primary) 92%,
-    var(--color-white) 8%
-  );
-  --header-border: var(--border-light);
-  --header-link-color: var(--color-text-on-primary);
-  --header-link-hover-bg: color-mix(
-    in srgb,
-    var(--color-bg-light) 70%,
-    var(--color-white) 30%
-  );
-  --header-link-hover-color: var(--color-primary-hover);
-  --header-link-active-bg: color-mix(
-    in srgb,
-    var(--color-bg-light) 76%,
-    var(--color-white) 24%
-  );
-  --header-link-active-color: var(--color-primary);
-  --header-control-bg: var(--color-white);
-  --header-control-color: var(--color-primary);
-  --logo-fill-primary: #333333;
-  --logo-fill-secondary: #f7f6f3;
+  --header-bg: #ffffff;
+  --header-border: #d8dee8;
+  --header-link-color: #242f40;
+  --header-link-hover-bg: #e5e5e5;
+  --header-link-hover-color: #363636;
+  --header-link-active-bg: #e5e5e5;
+  --header-link-active-color: #242f40;
+  --header-control-bg: #eceef2;
+  --header-control-color: #242f40;
+  --header-focus-color: #242f40;
+  --logo-fill-primary: #242f40;
+  --logo-fill-secondary: #596579;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-
-  /*  AKCENT */
-  --color-primary: #d3b06e;
-  --color-primary-hover: #e3c586;
-  --color-secondary: #8b806c;
-  --color-primary-rgb: 211 176 110;
-
-  /*  TŁA */
-  --color-bg-light: #1d1c1a;
-  --color-bg-accent: #26231d;
-  --color-white: #141414;
-  --color-white-rgb: 20 20 20;
-
-  /*  TEKST */
-  --color-text-primary: #f2efe8;
-  --color-text-secondary: #c8c0b2;
-  --color-text-on-primary: #fff8e8;
-
-  /*  SYSTEM */
-  --bg-main: #10100f;
-  --bg-section: var(--color-bg-light);
-  --bg-section-alt: var(--color-bg-accent);
-
-  /*  BUTTONY */
-  --btn-primary-bg: #a1844e;
-  --btn-primary-hover: #bb9b5f;
-  --btn-primary-text: #fff8e8;
-
-  /*  LINKI */
-  --link-color: var(--color-primary);
-  --link-hover: var(--color-primary-hover);
-
-  /*  BORDER / UI */
-  --border-light: #34302a;
-  --border-subtle: rgba(211, 176, 110, 0.24);
-
-  /*  SHADOW / FOCUS */
-  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.34);
-  --focus-ring: 0 0 0 3px rgba(211, 176, 110, 0.34);
-
-  /*  HEADER */
-  --header-bg: color-mix(in srgb, #10100f 82%, transparent 18%);
-  --header-border: rgba(211, 176, 110, 0.2);
-  --header-link-color: var(--logo-fill-secondary);
-  --header-link-hover-bg: rgba(211, 176, 110, 0.12);
-  --header-link-hover-color: var(--logo-fill-primary);
-  --header-link-active-bg: rgba(211, 176, 110, 0.18);
-  --header-link-active-color: var(--logo-fill-primary);
-  --header-control-bg: rgba(211, 176, 110, 0.12);
-  --header-control-color: var(--logo-fill-secondary);
-  --logo-fill-primary: var(--color-primary);
-  --logo-fill-secondary: var(--color-text-primary);
+  --color-primary: #afd2e9;
+  --color-primary-hover: #ffffff;
+  --color-secondary: #c9cad9;
+  --color-primary-rgb: 175 210 233;
+  --color-bg-light: #18202c;
+  --color-bg-accent: #354052;
+  --color-white: #242f40;
+  --color-white-rgb: 36 47 64;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c9cad9;
+  --color-text-on-primary: #242f40;
+  --bg-main: #18202c;
+  --btn-primary-bg: #afd2e9;
+  --btn-primary-hover: #d1d2f9;
+  --btn-primary-text: #242f40;
+  --link-color: #afd2e9;
+  --link-hover: #ffffff;
+  --border-light: #576490;
+  --border-subtle: #576490;
+  --focus-color: #afd2e9;
+  --header-bg: #242f40;
+  --header-border: #576490;
+  --header-link-color: #ffffff;
+  --header-link-hover-bg: #afd2e9;
+  --header-link-hover-color: #242f40;
+  --header-link-active-bg: #afd2e9;
+  --header-link-active-color: #242f40;
+  --header-control-bg: #afd2e9;
+  --header-control-color: #242f40;
+  --header-focus-color: #afd2e9;
+  --logo-fill-primary: #afd2e9;
+  --logo-fill-secondary: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-
-    /*  AKCENT */
-    --color-primary: #d3b06e;
-    --color-primary-hover: #e3c586;
-    --color-secondary: #8b806c;
-    --color-primary-rgb: 211 176 110;
-
-    /*  TŁA */
-    --color-bg-light: #1d1c1a;
-    --color-bg-accent: #26231d;
-    --color-white: #141414;
-    --color-white-rgb: 20 20 20;
-
-    /*  TEKST */
-    --color-text-primary: #f2efe8;
-    --color-text-secondary: #c8c0b2;
-    --color-text-on-primary: #fff8e8;
-
-    /*  SYSTEM */
-    --bg-main: #10100f;
-    --bg-section: var(--color-bg-light);
-    --bg-section-alt: var(--color-bg-accent);
-
-    /*  BUTTONY */
-    --btn-primary-bg: #a1844e;
-    --btn-primary-hover: #bb9b5f;
-    --btn-primary-text: #fff8e8;
-
-    /*  LINKI */
-    --link-color: var(--color-primary);
-    --link-hover: var(--color-primary-hover);
-
-    /*  BORDER / UI */
-    --border-light: #34302a;
-    --border-subtle: rgba(211, 176, 110, 0.24);
-
-    /*  SHADOW / FOCUS */
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.34);
-    --focus-ring: 0 0 0 3px rgba(211, 176, 110, 0.34);
-
-    /*  HEADER */
-    --header-bg: color-mix(in srgb, #10100f 82%, transparent 18%);
-    --header-border: rgba(211, 176, 110, 0.2);
-    --header-link-color: var(--logo-fill-secondary);
-    --header-link-hover-bg: rgba(211, 176, 110, 0.12);
-    --header-link-hover-color: var(--logo-fill-primary);
-    --header-link-active-bg: rgba(211, 176, 110, 0.18);
-    --header-link-active-color: var(--logo-fill-primary);
-    --header-control-bg: rgba(211, 176, 110, 0.12);
-    --header-control-color: var(--logo-fill-secondary);
-    --logo-fill-primary: var(--color-primary);
-    --logo-fill-secondary: var(--color-text-primary);
+    --color-primary: #afd2e9;
+    --color-primary-hover: #ffffff;
+    --color-secondary: #c9cad9;
+    --color-primary-rgb: 175 210 233;
+    --color-bg-light: #18202c;
+    --color-bg-accent: #354052;
+    --color-white: #242f40;
+    --color-white-rgb: 36 47 64;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #c9cad9;
+    --color-text-on-primary: #242f40;
+    --bg-main: #18202c;
+    --btn-primary-bg: #afd2e9;
+    --btn-primary-hover: #d1d2f9;
+    --btn-primary-text: #242f40;
+    --link-color: #afd2e9;
+    --link-hover: #ffffff;
+    --border-light: #576490;
+    --border-subtle: #576490;
+    --focus-color: #afd2e9;
+    --header-bg: #242f40;
+    --header-border: #576490;
+    --header-link-color: #ffffff;
+    --header-link-hover-bg: #afd2e9;
+    --header-link-hover-color: #242f40;
+    --header-link-active-bg: #afd2e9;
+    --header-link-active-color: #242f40;
+    --header-control-bg: #afd2e9;
+    --header-control-color: #242f40;
+    --header-focus-color: #afd2e9;
+    --logo-fill-primary: #afd2e9;
+    --logo-fill-secondary: #ffffff;
   }
 }

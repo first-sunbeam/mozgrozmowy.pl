@@ -1,17 +1,13 @@
 .dialog-line {
 	padding: 1rem 1.1rem;
 	border: 1px solid var(--border-light);
-	border-radius: 18px;
+	border-radius: var(--radius);
 	background: var(--color-white);
 	margin-bottom: 1rem;
 }
 
 .dialog-line--brain {
-	background: color-mix(
-		in srgb,
-		var(--bg-main) 78%,
-		var(--color-bg-light) 22%
-	);
+	background: var(--color-bg-light);
 }
 
 .dialog-line__speaker,
@@ -21,14 +17,19 @@
 
 .dialog-line__speaker {
 	margin-bottom: 0.5rem;
-	font-size: 0.8rem;
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--color-primary);
 }
 
+.dialog-line__prompt {
+	font-weight: 700;
+}
+
 .dialog-line__text {
-	color: var(--color-text-secondary);
+	color: var(--color-text-primary);
 	line-height: 1.65;
 }
