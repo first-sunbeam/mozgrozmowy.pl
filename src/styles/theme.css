@@ -8,15 +8,15 @@
   --button-min-height: 34px;
   --button-padding: 4px 12px;
   --color-primary: light-dark(#242f40, #afd2e9);
-  --color-primary-hover: light-dark(#363636, #ffffff);
+  --color-primary-hover: light-dark(#363636, #e2e5ea);
   --color-decoration: #cca43b;
 
   --color-bg-light: light-dark(#e5e5e5, #18202c);
   --color-bg-accent: light-dark(#eceef2, #354052);
   --color-white: light-dark(#ffffff, #242f40);
 
-  --color-text-primary: light-dark(#363636, #ffffff);
-  --color-text-secondary: light-dark(#596579, #c9cad9);
+  --color-text-primary: light-dark(#363636, #e2e5ea);
+  --color-text-secondary: light-dark(#596579, #b6becc);
   --color-text-on-primary: light-dark(#ffffff, #242f40);
 
   --bg-main: var(--color-bg-light);
@@ -35,7 +35,7 @@
 
   --header-bg: var(--color-white);
   --header-border: var(--border-light);
-  --header-link-color: light-dark(#242f40, #ffffff);
+  --header-link-color: light-dark(#242f40, #e2e5ea);
   --header-link-hover-bg: light-dark(#e5e5e5, #afd2e9);
   --header-link-hover-color: light-dark(#363636, #242f40);
   --header-link-active-bg: var(--header-link-hover-bg);
@@ -44,7 +44,7 @@
   --header-control-color: #242f40;
   --header-focus-color: var(--color-primary);
   --logo-fill-primary: var(--color-primary);
-  --logo-fill-secondary: light-dark(#596579, #ffffff);
+  --logo-fill-secondary: light-dark(#596579, #e2e5ea);
 }
 
 :root[data-theme="dark"] {
