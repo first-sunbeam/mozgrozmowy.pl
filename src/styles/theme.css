@@ -34,7 +34,7 @@
   --focus-color: var(--color-primary);
 
   --header-bg: var(--color-white);
-  --header-border: light-dark(#d8dee8, #576490);
+  --header-border: var(--border-light);
   --header-link-color: light-dark(#242f40, #ffffff);
   --header-link-hover-bg: light-dark(#e5e5e5, #afd2e9);
   --header-link-hover-color: light-dark(#363636, #242f40);
